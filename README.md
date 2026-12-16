@@ -1,17 +1,33 @@
 # TicTacToe-Angular
 
-A simple Tic Tac Toe game. The game keeps the score of the 2 players. The players get to play as X (so opener) once every 2 rounds so both players have the same chance of winning a 'best of 10'. Can be improved in the near future by adding multiple mini games and creating a library full of mini games created in Angular.
+A simple Tic Tac Toe game for 2 players on the same device. The players choose their names and a best of 3, 5, 9 or 21, then roll the dice to see who starts as X. They swap X and O every round, so both have the same chance of winning. Can be improved in the near future by adding multiple mini games and creating a library full of mini games created in Angular.
+
+**[Play the demo](https://bogdanjidovu.github.io/TicTacToe-Angular/)**
 
 ## Project screenshots
 
-### Start of the game
-![After adding some tasks](/frontend/src/assets/images/readme1.jpg?raw=true "Start of the game")
+### Match length
+![Choosing between best of 3, 5, 9 and 21](/frontend/src/assets/images/readme1.jpg?raw=true "Match length")
 
-### End of multiple games
-![After adding some tasks](/frontend/src/assets/images/readme2.jpg?raw=true "End of a game")
+### Dice roll
+![Dice showing who starts as X](/frontend/src/assets/images/readme2.jpg?raw=true "Dice roll")
+
+### During a match
+![A round in dark mode](/frontend/src/assets/images/readme3.jpg?raw=true "During a match")
+
+### End of a match
+![Winner and final score](/frontend/src/assets/images/readme4.jpg?raw=true "End of a match")
 
 ## Start application
 
-From terminal:  
-$ cd frontend  
-$ ng serve
+You need Node.js 24 (24.15 or newer).
+
+From terminal:
+
+```
+cd frontend
+npm install
+npm start
+```
+
+Then open http://localhost:4200
