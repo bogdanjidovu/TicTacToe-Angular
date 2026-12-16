@@ -1,34 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-beasties-container>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8">
     <title>Tic Tac Toe</title>
-    <base href="/TicTacToe-Angular/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico?" />
-    <style>
-      html,
-      body {
-        background-color: #262626;
-        margin: auto;
-        padding: 0;
-        height: 100%;
-      }
-    </style>
-    <link
-      rel="stylesheet"
-      href="styles.533f9fdb1c79cdf4.css"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript
-      ><link rel="stylesheet" href="styles.533f9fdb1c79cdf4.css"
-    /></noscript>
-  </head>
+    <base href="/TicTacToe-Angular/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?">
+    <script>
+      // Runs before the first paint so the page never shows the wrong theme.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  <style>@font-face{font-family:Gabarito;src:url("./media/gabarito-F4W2TDM7.woff2") format("woff2");font-weight:400 900;font-display:swap}:root{color-scheme:light;--page:#f8f7fa;--dialog:#ffffff;--surface:#e8e0fb;--surface-hover:#dbcff8;--line:#918ca1;--text:#1d1828;--text-soft:#686275;--accent:#6a35d9;--accent-hover:#5626bd;--on-accent:#ffffff;--mark-x:var(--accent);--mark-o:#d6522b;--die:#ffffff;--die-pips:#1d1828;--stage-shadow:#3b2180;--ease:cubic-bezier(.2, .8, .2, 1)}*,*:before,*:after{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font-family:Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}</style><link rel="stylesheet" href="styles-WYYO3ECE.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles-WYYO3ECE.css"></noscript></head>
   <body>
     <app-root></app-root>
-    <script src="runtime.89bfad0fe920d2c9.js" type="module"></script>
-    <script src="polyfills.a028c55f58455cf5.js" type="module"></script>
-    <script src="main.09a8274dfd2f67f8.js" type="module"></script>
-  </body>
+  <script src="main-BMLMFBVV.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body>
 </html>
