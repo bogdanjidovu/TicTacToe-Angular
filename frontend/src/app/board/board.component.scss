@@ -1,163 +1,165 @@
-main {
+:host {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 0px;
-  justify-content: center;
+  gap: 28px;
+  // As large as fits next to the score and footer without scrolling.
+  width: min(100%, 100vh - var(--around-board), 480px);
+  width: min(100%, 100dvh - var(--around-board), 480px);
+  min-width: 260px;
 }
 
-app-square {
-  border: 2px #262626 solid;
-  height: 150px;
-}
-
-button {
-  width: 10em;
-  background-color: #0078d0;
-  border: 0;
-  border-radius: 56px;
-  color: #fff;
-  cursor: pointer;
-  display: inline-block;
-  font-family: system-ui, -apple-system, system-ui, "Segoe UI", Roboto, Ubuntu,
-    "Helvetica Neue", sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  outline: 0;
-  padding: 16px 21px;
+.scores {
   position: relative;
-  text-align: center;
-  text-decoration: none;
-  transition: all 0.3s;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-  align-self: center;
-  justify-self: center;
-}
-
-button:before {
-  background-color: initial;
-  background-image: linear-gradient(#fff 0, rgba(255, 255, 255, 0) 100%);
-  border-radius: 125px;
-  content: "";
-  height: 50%;
-  left: 4%;
-  opacity: 0.5;
-  position: absolute;
-  top: 0;
-  transition: all 0.3s;
-  width: 92%;
-}
-
-button:hover {
-  box-shadow: rgba(255, 255, 255, 0.2) 0 3px 15px inset,
-    rgba(0, 0, 0, 0.1) 0 3px 5px, rgba(0, 0, 0, 0.1) 0 10px 13px;
-  transform: scale(1.05);
-}
-
-.primary {
-  margin: auto;
-  width: 85%;
-  align-content: center;
-  border: 1px red;
-}
-
-.top {
-  padding-top: 0;
   display: grid;
-  justify-content: center;
-  margin-bottom: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.currentPlayer {
-  color: #0078d0;
-  text-align: center;
-  font-size: x-large;
+.highlight {
+  position: absolute;
+  inset: 0 50% 0 0;
+  border-radius: 20px;
+  background: var(--surface);
+  transition: transform 0.35s var(--ease), opacity 0.2s;
+
+  &.right {
+    transform: translateX(100%);
+  }
+
+  &.hidden {
+    opacity: 0;
+  }
 }
 
-.won {
-  color: #0078d0;
-  font-size: 4em;
-  margin: 0;
+.player {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 4px 8px 14px;
+  color: var(--text-soft);
+  transition: color 0.2s;
+
+  &.active {
+    color: var(--text);
+  }
 }
 
-.topDown {
-  margin-top: 0.5em;
-  height: 8em;
-  margin-bottom: 0;
+.name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 1.0625rem;
+  font-weight: 500;
+
+  app-mark {
+    flex: none;
+    width: 24px;
+  }
 }
 
 .score {
-  display: grid;
-  grid-template-columns: 200px 200px;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dots {
+  display: flex;
   justify-content: center;
-}
+  gap: 4px;
+  width: 100%;
+  margin-top: 10px;
 
-.scoreX {
-  text-align: right;
-  padding-right: 20px;
-  color: #0078d0;
-}
-
-.score0 {
-  padding-left: 20px;
-  color: #0078d0;
-}
-
-button,
-button:focus,
-button:active {
-  outline: none;
-  touch-action: none;
-}
-
-@media (max-width: 700px) {
-  .primary {
-    width: 70%;
-  }
-
-  app-square {
-    height: 100px;
-  }
-
-  button {
-    width: 9em;
-    font-size: 12px;
-    padding: 10px 15px;
-    border-radius: 30px;
-  }
-
-  button:before {
-    border-radius: 60px;
-  }
-
-  .currentPlayer {
-    font-size: large;
+  span {
+    flex: 0 1 8px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--line);
+    opacity: 0.4;
+    transition: background 0.3s, opacity 0.3s;
   }
 
   .won {
-    font-size: 3em;
-  }
-
-  .topDown {
-    height: 6em;
+    background: var(--accent);
+    opacity: 1;
   }
 }
 
-@media (max-width: 400px) {
-  button {
-    width: 8em;
-    font-size: 12px;
-    padding: 10px 15px;
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+}
+
+.status {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 25px;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 20px;
+}
+
+// Very small phones.
+@media (max-height: 600px) {
+  :host {
+    gap: 20px;
   }
 
-  .currentPlayer {
-    font-size: large;
+  .score {
+    font-size: 2.5rem;
+  }
+}
+
+// Phones held sideways: board on the left, everything else beside it.
+@media (min-aspect-ratio: 5/3) and (max-height: 500px) {
+  :host {
+    grid-template-columns: auto min(100vw - 100vh - 32px, 300px);
+    gap: 16px 32px;
+    width: auto;
   }
 
-  .won {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    font-size: 2em;
+  .board {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    width: calc(100vh - 40px);
+    width: calc(100dvh - 40px);
+  }
+
+  .scores {
+    align-self: end;
+    // Clears the buttons in the corner.
+    margin-top: 28px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-self: start;
+    text-align: center;
   }
 }

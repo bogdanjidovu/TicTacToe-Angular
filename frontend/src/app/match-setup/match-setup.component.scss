@@ -1,0 +1,162 @@
+.dialog {
+  overflow: hidden auto;
+  padding-top: 40px;
+
+  &.wide {
+    width: min(560px, 100vw - 32px);
+    padding: 0;
+  }
+}
+
+.steps {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+
+  span {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+    opacity: 0.45;
+    transition: background 0.3s, opacity 0.3s;
+  }
+
+  .current {
+    background: var(--accent);
+    opacity: 1;
+  }
+}
+
+.step {
+  animation: step-enter 0.35s var(--ease);
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.names {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+
+  label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    &::placeholder {
+      color: var(--text-soft);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      outline: 1.5px solid var(--accent);
+      outline-offset: 0;
+    }
+  }
+}
+
+.lengths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.length {
+  display: grid;
+  justify-items: center;
+  padding: 12px 8px 14px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    background: var(--surface);
+  }
+
+  :checked + & {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2.5px var(--accent);
+  }
+
+  :focus-visible + & {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.best-of,
+.first-to {
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+}
+
+.number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+// Near the top on phones, so the on-screen keyboard doesn't cover it.
+@media (max-width: 640px) and (orientation: portrait) {
+  .dialog {
+    margin-top: 56px;
+
+    &.wide {
+      margin-top: auto;
+    }
+  }
+}
+
+@media (max-height: 500px) {
+  .dialog:not(.wide) {
+    width: min(520px, 100vw - 32px);
+    padding: 32px 24px 20px;
+  }
+
+  .names {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 14px;
+  }
+
+  .lengths {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 14px;
+  }
+
+  .length {
+    padding: 5px 8px 6px;
+  }
+
+  // Beside the table, not across its edge.
+  .wide .steps {
+    left: 54.5%;
+  }
+}

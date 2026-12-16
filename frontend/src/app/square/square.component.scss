@@ -1,29 +1,74 @@
 button {
+  position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
-  font-size: 8em !important;
-  background: rgba(255, 255, 255, 0.849);
-  border-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 16%;
+  background: none;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline-offset: -8px;
+}
+
+// Tile that fills in behind the winning marks.
+button::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 16%;
+  background: var(--mark-x);
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+app-mark {
+  position: relative;
+  transition: opacity 0.3s;
+}
+
+.playable {
   cursor: pointer;
 }
 
-.classX {
-  color: rgb(214, 37, 6);
+.preview {
+  opacity: 0;
+  transition-duration: 0.12s;
 }
 
-.classO {
-  color: rgb(12, 15, 231);
+.playable:focus-visible .preview {
+  opacity: 0.3;
 }
 
-button,
-button:focus,
-button:active {
-  outline: none;
-  touch-action: none;
-}
-
-@media (max-width: 700px) {
-  button {
-    font-size: 3.5em !important;
+@media (hover: hover) {
+  .playable:hover .preview {
+    opacity: 0.3;
   }
+}
+
+.playable:active .preview {
+  opacity: 0.5;
+}
+
+.faded app-mark {
+  opacity: 0.4;
+}
+
+.o::before {
+  background: var(--mark-o);
+}
+
+.win app-mark {
+  --mark-x: var(--on-accent);
+  --mark-o: var(--on-accent);
+}
+
+.win::before {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s, transform 0.4s var(--ease);
+  transition-delay: calc(var(--order) * 70ms);
 }

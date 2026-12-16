@@ -1,0 +1,103 @@
+<dialog
+  #dialog
+  class="dialog"
+  [class.wide]="step() === 'dice'"
+  aria-labelledby="setup-title"
+  (close)="onClose()"
+>
+  @if (firstStep() === 'names') {
+    <div class="steps">
+      @for (name of steps; track name) {
+        <span [class.current]="name === step()"></span>
+      }
+      <span class="visually-hidden">
+        Step {{ steps.indexOf(step()!) + 1 }} of {{ steps.length }}
+      </span>
+    </div>
+  }
+
+  @switch (step()) {
+    @case ('names') {
+      <form class="step" (submit)="goTo('length', $event)">
+        <h2 id="setup-title">Who’s playing?</h2>
+        <p class="dialog-text">Optional, and easy to change later.</p>
+
+        <div class="names">
+          @for (player of players; track player) {
+            <label>
+              Player {{ player }}
+              <input
+                #field
+                type="text"
+                placeholder="Name"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="next"
+                [attr.data-focus]="player === 1 ? '' : null"
+                [attr.maxlength]="maxNameLength"
+                [value]="names()[player]"
+                (input)="rename(player, field.value)"
+                (keydown.enter)="onEnter(player, $event)"
+              />
+            </label>
+          }
+        </div>
+
+        <div class="dialog-actions">
+          @if (match.started()) {
+            <button type="button" class="button" (click)="close()">
+              Cancel
+            </button>
+          }
+          <button type="submit" class="button primary">Next</button>
+        </div>
+      </form>
+    }
+
+    @case ('length') {
+      <form class="step" (submit)="goTo('dice', $event)">
+        <h2 id="setup-title">How long is the match?</h2>
+        <p class="dialog-text">Draws don’t count.</p>
+
+        <div class="lengths" role="radiogroup" aria-labelledby="setup-title">
+          @for (length of lengths; track length) {
+            <label>
+              <input
+                type="radio"
+                name="length"
+                class="visually-hidden"
+                [attr.data-focus]="length === bestOf() ? '' : null"
+                [checked]="length === bestOf()"
+                (change)="bestOf.set(length)"
+              />
+              <span class="length">
+                <span class="best-of">Best of</span>
+                <span class="number">{{ length }}</span>
+                <span class="first-to">
+                  First to {{ winsNeeded(length) }}
+                </span>
+              </span>
+            </label>
+          }
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="button" (click)="step.set('names')">
+            Back
+          </button>
+          <button type="submit" class="button primary">Next</button>
+        </div>
+      </form>
+    }
+
+    @case ('dice') {
+      <app-dice-roll
+        class="step"
+        [names]="displayNames()"
+        [backLabel]="firstStep() === 'names' ? 'Back' : 'Cancel'"
+        (back)="firstStep() === 'names' ? step.set('length') : close()"
+        (done)="finish($event)"
+      />
+    }
+  }
+</dialog>

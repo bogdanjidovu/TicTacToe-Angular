@@ -1,0 +1,44 @@
+<div class="stage">
+  <canvas #canvas aria-hidden="true"></canvas>
+  <div class="totals">
+    @for (player of players; track player) {
+      <div
+        class="total"
+        [class.waiting]="!winner() && turn() !== player"
+        [class.lost]="winner() && winner() !== player"
+      >
+        <span class="name">
+          <span class="text">{{ names()[player] }}</span>
+          @if (winner()) {
+            <app-mark [mark]="winner() === player ? 'X' : 'O'" />
+          }
+        </span>
+        @if (rolls()[player]; as roll) {
+          <span class="sum">{{ sum(roll) }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<div class="controls">
+  <h2 id="setup-title">{{ title() }}</h2>
+  <p class="dialog-text" role="status">{{ message() }}</p>
+
+  <div class="dialog-actions">
+    @if (untouched()) {
+      <button type="button" class="button" (click)="back.emit()">
+        {{ backLabel() }}
+      </button>
+    }
+    <button
+      type="button"
+      class="button primary"
+      data-focus
+      [attr.aria-disabled]="rolling()"
+      (click)="next()"
+    >
+      {{ action() }}
+    </button>
+  </div>
+</div>

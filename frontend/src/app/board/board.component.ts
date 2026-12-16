@@ -1,104 +1,60 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
+
+import { MarkComponent } from '../mark/mark.component';
+import { PLAYERS, winsNeeded } from '../match/match';
+import { MatchStore } from '../match/match-store';
+import { PlayerNameComponent } from '../player-name/player-name.component';
+import { SquareComponent } from '../square/square.component';
 
 @Component({
   selector: 'app-board',
+  imports: [MarkComponent, PlayerNameComponent, SquareComponent],
   templateUrl: './board.component.html',
-  styleUrls: ['./board.component.scss'],
+  styleUrl: './board.component.scss',
 })
-export class BoardComponent implements OnInit {
-  squares: any[];
-  xIsNext: boolean;
-  winner: string;
-  player1: number;
-  player2: number;
-  round: number;
+export class BoardComponent {
+  readonly match = inject(MatchStore);
+  readonly players = PLAYERS;
 
-  constructor() {}
+  readonly rematch = output();
 
-  ngOnInit() {
-    this.newGame();
-    this.player1 = 0;
-    this.player2 = 0;
-    this.round = 1;
-  }
+  readonly isEmpty = computed(() => !this.match.squares().some(Boolean));
 
-  newGame() {
-    this.squares = Array(9).fill(null);
-    this.winner = '';
-    this.xIsNext = true;
-    this.round++;
-  }
+  /** One dot for every win the match takes. */
+  readonly dots = computed(() =>
+    Array.from({ length: winsNeeded(this.match.bestOf()) }, (_, i) => i)
+  );
 
-  get player() {
-    return this.xIsNext ? 'X' : 'O';
-  }
+  /** Whose score is highlighted: the winner, or whoever's turn it is. */
+  readonly activePlayer = computed(() =>
+    this.match.roundOver()
+      ? this.match.roundWinner()
+      : this.match.currentPlayer()
+  );
 
-  get player1Or2() {
-    if (this.round % 2 === 1) {
-      return 'P1';
+  readonly status = computed(() => {
+    const { match } = this;
+
+    if (match.roundWinner()) {
+      return `${match.nameOf(match.roundWinner()!)} wins`;
     }
+    return match.roundOver()
+      ? 'It’s a draw'
+      : `${match.nameOf(match.currentPlayer())}’s turn`;
+  });
 
-    return 'P2';
-  }
-
-  get playerWin() {
-    if (this.winner === 'P1') {
-      return 'P1';
+  readonly action = computed(() => {
+    if (this.match.matchWinner()) {
+      return 'Rematch';
     }
-    if (this.winner === 'P2') {
-      return 'P2';
-    }
+    return this.match.roundOver() ? 'Next round' : 'Restart';
+  });
 
-    return '';
-  }
-
-  makeMove(idx: number) {
-    if (!this.squares[idx]) {
-      this.squares.splice(idx, 1, this.player);
-      this.xIsNext = !this.xIsNext;
+  next() {
+    if (this.match.matchWinner()) {
+      this.rematch.emit();
+    } else {
+      this.match.newRound();
     }
-
-    this.winner = this.calculateWinner();
-    if (this.winner === 'X') {
-      if (this.round % 2 === 1) {
-        this.player1++;
-        this.winner = 'P1';
-      } else {
-        this.player2++;
-        this.winner = 'P2';
-      }
-    } else if (this.winner === 'O') {
-      if (this.round % 2 === 0) {
-        this.player1++;
-        this.winner = 'P1';
-      } else {
-        this.player2++;
-        this.winner = 'P2';
-      }
-    }
-  }
-
-  calculateWinner() {
-    const wLines = [
-      [0, 1, 2],
-      [3, 4, 5],
-      [6, 7, 8],
-      [0, 3, 6],
-      [1, 4, 7],
-      [2, 5, 8],
-      [0, 4, 8],
-      [2, 4, 6],
-    ];
-    for (let i = 0; i < wLines.length; i++) {
-      const [a, b, c] = wLines[i];
-      if (
-        this.squares[a] &&
-        this.squares[a] === this.squares[b] &&
-        this.squares[a] === this.squares[c]
-      ) {
-        return this.squares[a];
-      }
-    }
-    return null;
   }
 }

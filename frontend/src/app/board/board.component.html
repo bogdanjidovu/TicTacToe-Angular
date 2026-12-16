@@ -1,42 +1,68 @@
-<div class="primary">
-  <div class="score">
-    <div class="scoreX">
-      <h1>P1</h1>
-      <h1>{{ player1 }}</h1>
-    </div>
-    <div class="score0">
-      <h1>P2</h1>
-      <h1>{{ player2 }}</h1>
-    </div>
-  </div>
-  <div class="top">
-    <button (click)="newGame()">START</button>
+<h1 class="visually-hidden">Tic Tac Toe</h1>
 
-    <div class="topDown">
-      <h1 class="currentPlayer" *ngIf="!winner">{{ player1Or2 }} is X</h1>
-      <h1 class="currentPlayer" *ngIf="!winner">
-        Current Player: {{ player }}
-      </h1>
-
-      <h1 class="won" *ngIf="winner">{{ playerWin }} won!</h1>
+<div class="scores">
+  <span
+    class="highlight"
+    [class.right]="activePlayer() === 2"
+    [class.hidden]="!activePlayer()"
+  ></span>
+  @for (player of players; track player) {
+    <div class="player" [class.active]="player === activePlayer()">
+      <div class="name">
+        <app-player-name
+          [name]="match.names()[player]"
+          (nameChange)="match.rename(player, $event)"
+          [placeholder]="'Player ' + player"
+        />
+        <app-mark [mark]="match.markOf(player)" />
+        <span class="visually-hidden">
+          plays {{ match.markOf(player) }}, rounds won:
+        </span>
+      </div>
+      <span class="score">{{ match.scores()[player] }}</span>
+      <div class="dots" aria-hidden="true">
+        @for (dot of dots(); track dot) {
+          <span [class.won]="dot < match.scores()[player]"></span>
+        }
+      </div>
     </div>
-  </div>
+  }
+</div>
 
-  <main class="liveGame" *ngIf="!winner">
+<div class="board">
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M100 6V294M200 6V294M6 100H294M6 200H294" />
+  </svg>
+  <!-- Tracked by position, so squares keep keyboard focus between moves. -->
+  @for (value of match.squares(); track $index) {
     <app-square
-      *ngFor="let val of squares; let i = index"
-      [value]="val"
-      (click)="makeMove(i)"
-      [class.classX]="val == 'X'"
-    >
-    </app-square>
-  </main>
-  <main class="endedGame" *ngIf="winner">
-    <app-square
-      *ngFor="let val of squares; let i = index"
-      [value]="val"
-      [class.classX]="val == 'X'"
-    >
-    </app-square>
-  </main>
+      [label]="'Square ' + ($index + 1)"
+      [value]="value"
+      [next]="match.nextMark()"
+      [gameOver]="match.roundOver()"
+      [winOrder]="match.winningLine().indexOf($index)"
+      (click)="match.play($index)"
+    />
+  }
+</div>
+
+<div class="footer">
+  <div>
+    <p class="status" role="status">{{ status() }}</p>
+    <p class="progress">
+      Best of {{ match.bestOf() }}
+      @if (!match.matchWinner()) {
+        · Round {{ match.round() }}
+      }
+    </p>
+  </div>
+  <button
+    type="button"
+    class="button"
+    [class.primary]="match.roundOver()"
+    [attr.aria-disabled]="isEmpty()"
+    (click)="next()"
+  >
+    {{ action() }}
+  </button>
 </div>

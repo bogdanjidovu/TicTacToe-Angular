@@ -1,0 +1,66 @@
+.dialog {
+  text-align: center;
+
+  // No movement here: a moving dialog would drag the confetti canvas along.
+  &[open] {
+    animation-name: appear;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.final {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px 14px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+
+  div {
+    min-width: 0;
+  }
+}
+
+.name {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lost {
+  color: var(--text-soft);
+}
+
+@media (max-height: 500px) {
+  .dialog {
+    padding-block: 20px;
+  }
+
+  .final {
+    margin-top: 12px;
+    padding-block: 10px;
+  }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}

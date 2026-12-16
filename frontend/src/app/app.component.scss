@@ -1,22 +1,55 @@
-.primary {
-  margin: auto;
-  width: 35%;
+header {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
 }
 
-@media (max-width: 1100px) {
-  .primary {
-    width: 50%;
+header button {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--text-soft);
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
   }
 }
 
-@media (max-width: 700px) {
-  .primary {
-    width: 70%;
+main {
+  // Height of everything but the board: padding, score, gaps and footer.
+  --around-board: 288px;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+}
+
+@media (min-width: 641px) and (min-height: 501px) {
+  header {
+    top: 16px;
+    right: 16px;
   }
 }
 
-@media (max-width: 400px) {
-  .primary {
-    width: 100%;
+// Leave a row for the header where the board spans the full width.
+@media (max-width: 640px) and (orientation: portrait) {
+  main {
+    --around-board: 324px;
+
+    padding-top: 56px;
   }
 }

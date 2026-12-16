@@ -1,0 +1,30 @@
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-soft);
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

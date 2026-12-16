@@ -1,9 +1,197 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Gabarito';
+  src: url('./fonts/gabarito.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
 
-html,
+:root {
+  color-scheme: light;
+
+  --page: #f8f7fa;
+  --dialog: #ffffff;
+  --surface: #e8e0fb;
+  --surface-hover: #dbcff8;
+  --line: #918ca1;
+  --text: #1d1828;
+  --text-soft: #686275;
+
+  --accent: #6a35d9;
+  --accent-hover: #5626bd;
+  --on-accent: #ffffff;
+
+  --mark-x: var(--accent);
+  --mark-o: #d6522b;
+
+  --die: #ffffff;
+  --die-pips: #1d1828;
+  --stage-shadow: #3b2180;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+// index.html always sets data-theme. Written as "not light" rather than "dark"
+// so the build keeps it in the critical CSS, which only includes selectors that
+// match the static HTML; otherwise dark mode would flash white while loading.
+:root:not([data-theme='light']) {
+  color-scheme: dark;
+
+  --page: #17151c;
+  --dialog: #221f2b;
+  --surface: #2f2745;
+  --surface-hover: #3c3258;
+  --line: #6b6579;
+  --text: #f3f1f8;
+  --text-soft: #a39db3;
+
+  --accent: #9d78ff;
+  --accent-hover: #b196ff;
+  --on-accent: #17151c;
+
+  --mark-o: #ff8f6b;
+
+  --stage-shadow: #07050d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #262626;
-  margin: auto;
-  padding: 0;
-  height: 100%;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Gabarito', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, opacity 0.2s, transform 0.12s;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+
+    &:hover {
+      background: var(--accent-hover);
+    }
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+.dialog {
+  width: min(400px, 100vw - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--dialog);
+  color: var(--text);
+
+  &[open] {
+    animation: dialog-enter 0.3s var(--ease);
+  }
+
+  &::backdrop {
+    background: rgb(15 12 22 / 0.55);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+.dialog-text {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+
+  .button {
+    flex: 1 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Takes all the spare room, or its own line if the text needs it.
+  .primary {
+    flex-grow: 999;
+  }
+}
+
+@media (max-height: 500px) {
+  .dialog-actions {
+    margin-top: 14px;
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
 }

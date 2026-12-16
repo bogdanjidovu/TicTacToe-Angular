@@ -1,4 +1,14 @@
-<div class="primary">
-  <app-board></app-board>
-  <router-outlet></router-outlet>
-</div>
+<header>
+  <button type="button" (click)="setup().open('names')">New match</button>
+  <app-theme-toggle />
+</header>
+
+<main>
+  <app-board (rematch)="setup().open('dice')" />
+</main>
+
+<app-match-setup />
+<app-match-result
+  (rematch)="setup().open('dice')"
+  (newMatch)="setup().open('names')"
+/>

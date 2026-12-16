@@ -1,0 +1,32 @@
+<dialog #dialog class="dialog" aria-labelledby="result-title" (close)="onClose()">
+  @if (result(); as result) {
+    <h2 id="result-title">{{ result.winner }} wins the match!</h2>
+
+    <div class="final">
+      <div>
+        <span class="name">{{ result.winner }}</span>
+        <span class="score">{{ result.won }}</span>
+      </div>
+      <div class="lost">
+        <span class="name">{{ result.loser }}</span>
+        <span class="score">{{ result.lost }}</span>
+      </div>
+    </div>
+  }
+
+  <div class="dialog-actions">
+    <button type="button" class="button" (click)="choose('newMatch')">
+      New match
+    </button>
+    <button
+      type="button"
+      class="button primary"
+      autofocus
+      (click)="choose('rematch')"
+    >
+      Rematch
+    </button>
+  </div>
+
+  <canvas #confetti aria-hidden="true"></canvas>
+</dialog>

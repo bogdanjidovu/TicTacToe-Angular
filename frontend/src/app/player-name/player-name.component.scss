@@ -1,0 +1,54 @@
+// The input sits on top of an invisible copy of its text, so it is always
+// exactly as wide as the name and the mark stays right next to it.
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.sizer,
+input {
+  display: block;
+  padding: 10px 2px;
+  font: inherit;
+  line-height: 24px;
+}
+
+.sizer {
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--line), var(--line)) 0 calc(100% - 8px) /
+    100% 1px no-repeat;
+  color: inherit;
+  text-overflow: ellipsis;
+  cursor: text;
+
+  &::placeholder {
+    color: inherit;
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus {
+    background-image: linear-gradient(var(--accent), var(--accent));
+  }
+
+  &:focus {
+    outline: none;
+    background-size: 100% 2px;
+  }
+
+  &::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
